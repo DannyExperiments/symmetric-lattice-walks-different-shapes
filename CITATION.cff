@@ -1,0 +1,17 @@
+---
+cff-version: 1.2.0
+message: Cite this version of the manuscript and proof archive.
+title: Symmetric lattice walks with identical returns and different shapes
+type: software
+authors:
+- name: DannyExperiments
+repository-code: https://github.com/DannyExperiments/symmetric-lattice-walks-different-shapes
+preferred-citation:
+  type: article
+  title: Symmetric lattice walks with identical returns and different shapes
+  authors:
+  - name: DannyExperiments
+  doi: 10.5281/zenodo.24666177
+  year: 2026
+version: 1.0.0
+doi: 10.5281/zenodo.24666177

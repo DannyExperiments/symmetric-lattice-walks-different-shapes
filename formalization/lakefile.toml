@@ -1,0 +1,5 @@
+name = "symmetric_lattice_walks_different_shapes"
+version = "1.0.0"
+defaultTargets = ["Supporting"]
+[[lean_lib]]
+name = "Supporting"

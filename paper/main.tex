@@ -1,0 +1,78 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\title{Symmetric lattice walks with identical returns and different shapes}
+\date{30 November 2026}
+\begin{document}
+\begin{abstract}Can all origin-return probabilities determine the shape of a symmetric lattice walk? For each r at least two, signed triangular digit sets give a family of uniform, aperiodic walks in three dimensions with the same returns and pairwise affinely inequivalent step polytopes.\end{abstract}
+\maketitle
+\section{The construction}
+Question 6.10 of \cite{source} asks whether the return probabilities
+of a symmetric lattice random walk determine its shape. The shape is the
+convex hull of its steps up to linear equivalence. We distinguish the
+polytopes even under affine equivalence.
+\begin{theorem}
+For $r\ge2$ there are $2^{r-1}$ uniform symmetric aperiodic walks
+generating $\mathbb Z^3$ with identical origin-return probabilities at every
+time and pairwise affinely inequivalent step polytopes.
+\end{theorem}
+Write $P_j=1+x^{2^j}+z^{2^j}$, $0\le j<r$, and use $A^*$ for
+inversion of both horizontal variables. For signs $\epsilon_j$ with
+$\epsilon_0=+1$, multiply $P_j$ for a positive sign and $P_j^*$ for a
+negative sign to obtain $A$. The step distribution is represented by
+\[
+ W=\frac{yA+y^{-1}A^*+x+x^{-1}}{2\cdot3^r+2}.
+\]
+Reducing horizontal exponents modulo two distinguishes the three choices
+at the lowest remaining digit. Subtracting that digit and dividing by two
+recovers the next. Thus the $3^r$ monomials have coefficient one.
+The three heights are disjoint, and inversion permutes the steps.
+The top contains $(0,0,1),(1,0,1),(0,1,1)$, so the steps generate
+$\mathbb Z^3$. A two-step return follows by inversion, and the return
+$(1,0,1)+(0,0,-1)+(-1,0,0)=0$ gives period one.
+\section{What the returns detect}
+In the $m$th power, a zero height requires taking $j$ top and $j$
+bottom factors. Before taking horizontal constant terms, the numerator is
+\[
+ \sum_{j=0}^{\lfloor m/2\rfloor}
+ \binom{m}{j,j,m-2j}(AA^*)^j(x+x^{-1})^{m-2j}.
+\]
+Here the multinomial coefficient counts the positions of the three kinds
+of factors. Since $AA^*=\prod_jP_jP_j^*$ for every sign choice, the
+constant terms and hence all return probabilities agree. Factor switching
+is already used in the source for walks of the same shape. Direct-sum
+homometry is classical; see \cite{homometry}.
+\section{What the shapes retain}
+Let $T$ have vertices $(0,0),(1,0),(0,1)$ and put $a=\sum_{\epsilon_j=+1}2^j$,
+$b=\sum_{\epsilon_j=-1}2^j$, $S=a+b=2^r-1$. The top polygon is the
+Minkowski sum $K=aT-bT$, and the bottom polygon is its negative.
+Their middle section is $(K-K)/2=(S/2)(T-T)$ and already contains
+the two height-zero steps. All vertices are on the top or bottom.
+At $b=0$ each is a triangle, giving six vertices in total.
+If $a,b>0$, their six edge normals are those of $T$ and $-T$.
+Each parallel pair has lengths in ratio $\max(a,b)/\min(a,b)$.
+There are twelve vertices. An exposing functional with nonzero
+horizontal part sees at most one edge at each extreme height and hence
+at most four vertices. The two hexagons are therefore intrinsically
+recognizable as the only facets with six vertices. An affine map
+preserves parallel length ratios, so the ratio together with $S$ determines
+$\{a,b\}$. The odd member is $a$, since the lowest sign was fixed positive.
+Binary expansion now recovers the sign pattern. In particular $r=2$ gives
+two walks with twenty steps each, one with six vertices and the other with
+twelve.
+
+\section*{Verification and disclosure}
+The proof and prior-work comparison were reviewed internally with AI assistance.
+The accompanying Lean file verifies zero-height balance and uniqueness of parity-ordered side sums. The finite checks are diagnostics.
+The paper has not undergone external peer review.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

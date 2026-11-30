@@ -1,0 +1,3 @@
+r=2, exact return numerators: [0, 20, 48, 1932, 13480, 360560, 3848460, 87738700, 1155196560, 24242956920]; denominator at time m: 20^m
+r=3, exact return numerators: [0, 56, 156, 33288, 288400, 50656520]; denominator at time m: 56^m
+62 signed families checked for polynomial product, uniformity and slice geometry; 44 exact return values checked.
